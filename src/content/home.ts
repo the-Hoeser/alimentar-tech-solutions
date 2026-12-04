@@ -167,11 +167,4 @@ export const insights = [
 export const contact = {
   heading: "Tell us what you’re running, and what needs to change.",
   body: "We’ll come back to you to arrange a consultation with someone who has done this work before.",
-  /** Official email and phone still to be confirmed by the client. */
-  details: [
-    { label: "Email", value: "To be confirmed" },
-    { label: "Phone", value: "To be confirmed" },
-    { label: "Where we work", value: "USA and Southeast Asia" },
-  ],
-  cta: { label: "Book a consultation", href: "#contact" },
 };
