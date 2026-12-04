@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { layers } from "@/content/home";
-import { Container, Pending, SectionLabel } from "./ui";
+import { Container, SectionLabel } from "./ui";
 
 /** Solutions as an editorial index; each row opens to show what we do there. */
 export function Solutions() {
@@ -19,7 +19,6 @@ export function Solutions() {
               Our core is Oracle ERP. Around it we bring the performance management, integration and cloud skills
               that make an Oracle estate work as one system.
             </p>
-            <Pending className="mt-6">service and module list awaiting client confirmation</Pending>
           </div>
         </div>
 
