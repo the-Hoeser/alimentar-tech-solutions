@@ -51,11 +51,11 @@ export function HeroFigure() {
       >
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(45%_55%_at_50%_55%,rgb(142_89_21/0.55),transparent_75%)]"
+          className="absolute inset-0 bg-[radial-gradient(45%_55%_at_50%_55%,rgb(198_160_95/0.30),transparent_75%)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 opacity-40 [background:linear-gradient(rgb(211_175_133/0.07)_1px,transparent_1px)_0_0/64px_64px,linear-gradient(90deg,rgb(211_175_133/0.07)_1px,transparent_1px)_0_0/64px_64px]"
+          className="absolute inset-0 opacity-40 [background:linear-gradient(rgb(213_192_155/0.08)_1px,transparent_1px)_0_0/64px_64px,linear-gradient(90deg,rgb(213_192_155/0.08)_1px,transparent_1px)_0_0/64px_64px]"
         />
         <SystemStack
           layers={layers}
