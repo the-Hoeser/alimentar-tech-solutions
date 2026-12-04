@@ -21,7 +21,7 @@ export function Wordmark({ className = "", tone = "ink" }: { className?: string;
 }
 
 const left = nav.slice(0, 4);
-const right = nav.slice(4, 6);
+const right = nav.slice(4);
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
