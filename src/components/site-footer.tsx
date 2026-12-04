@@ -23,7 +23,7 @@ export async function SiteFooter() {
         </div>
         <FooterList title="Solutions" links={layers.map((l) => ({ label: l.name, href: "#solutions" }))} />
         <FooterList title="Company" links={nav.slice(1).map((n) => ({ label: n.label, href: n.href }))} />
-        <FooterList title="Legal" links={[{ label: "Privacy policy", href: "/privacy" }]} />
+        <FooterList title="Get in touch" links={[{ label: "Book a consultation", href: "#contact" }, { label: "Careers", href: "#careers" }]} />
       </Container>
 
       <p
