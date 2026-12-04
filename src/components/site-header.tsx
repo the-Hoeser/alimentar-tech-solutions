@@ -50,7 +50,7 @@ export function SiteHeader() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
-        scrolled && !open ? "bg-paper/85 shadow-[0_1px_0_rgb(26_20_26/0.1)] backdrop-blur-md" : ""
+        scrolled && !open ? "bg-paper/85 shadow-[0_1px_0_rgb(17_28_45/0.12)] backdrop-blur-md" : ""
       }`}
     >
       <div className="mx-auto grid h-20 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 lg:px-12">
