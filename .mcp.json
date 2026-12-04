@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "pexels": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "mcp-pexels@1.0.2"],
+      "env": {
+        "PEXELS_API_KEY": "${PEXELS_API_KEY}"
+      }
+    },
+    "pixabay": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@hanoak/pixabay-mcp-server@1.0.1"],
+      "env": {
+        "PIXABAY_API_KEY": "${PIXABAY_API_KEY}"
+      }
+    },
+    "unsplash": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@hanoak/unsplash-mcp-server@1.2.1"],
+      "env": {
+        "UNSPLASH_ACCESS_KEY": "${UNSPLASH_ACCESS_KEY}",
+        "UNSPLASH_APP_NAME": "${UNSPLASH_APP_NAME:-alimentartechsolutions}"
+      }
+    }
+  }
+}

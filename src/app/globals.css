@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/*
+ * Palette: the client's supplied palette, used editorially.
+ *   paper   warm page base (derived light neutral)
+ *   linen   slightly deeper paper for panels (derived)
+ *   ink     #1A141A  text and dark sections
+ *   ash     #423738  secondary text
+ *   bronze  #8E5915  accent text on paper (AA on paper)
+ *   sand    #D3AF85  lines and text on ink
+ *   gold    #F4B315  fills and highlights only (never body text on paper)
+ * Pending client sign-off.
+ */
+@theme {
+  --color-paper: #f4f0e8;
+  --color-linen: #e9e2d4;
+  --color-ink: #1a141a;
+  --color-ash: #423738;
+  --color-bronze: #8e5915;
+  --color-sand: #d3af85;
+  --color-gold: #f4b315;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-caslon), "Times New Roman", serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Paper grain over the whole page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Display type: condensed Caslon, set tight. */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.display em {
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+/* ---------- System stack illustration ---------- */
+
+.stack-scene {
+  perspective: 2000px;
+}
+
+.stack-rig {
+  position: relative;
+  width: var(--plane);
+  height: var(--plane);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(57deg + var(--tilt-x, 0deg))) rotateZ(calc(-42deg + var(--tilt-z, 0deg)));
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.stack-plane {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(var(--z));
+  border: 1px solid rgb(211 175 133 / 0.45);
+  background:
+    linear-gradient(rgb(211 175 133 / 0.09) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgb(211 175 133 / 0.09) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(135deg, rgb(66 55 56 / 0.92), rgb(26 20 26 / 0.94));
+  box-shadow: 0 50px 70px -30px rgb(0 0 0 / 0.7);
+  transition:
+    transform 0.9s var(--ease-out-expo),
+    border-color 0.5s,
+    opacity 0.5s;
+  animation: assemble 1.8s var(--ease-out-expo) backwards;
+  animation-delay: var(--delay);
+}
+
+.stack-plane[data-state="active"] {
+  transform: translateZ(calc(var(--z) + 30px));
+  border-color: var(--color-gold);
+}
+
+.stack-plane[data-state="dim"] {
+  opacity: 0.5;
+}
+
+.stack-module {
+  position: absolute;
+  border: 1px solid rgb(211 175 133 / 0.4);
+}
+
+.stack-module[data-key="true"] {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 30px rgb(244 179 21 / 0.45);
+}
+
+.stack-link {
+  position: absolute;
+  width: 1px;
+  height: var(--gap);
+  transform-origin: top center;
+  transform: translateZ(var(--z)) rotateX(90deg);
+  background: rgb(211 175 133 / 0.4);
+  overflow: hidden;
+}
+
+.stack-link::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  width: 3px;
+  height: 20px;
+  background: linear-gradient(transparent, var(--color-gold));
+  animation: pulse-travel var(--dur, 2.4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes assemble {
+  from {
+    transform: translateZ(0);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-travel {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(calc(var(--gap) + 24px));
+  }
+}
+
+/* ---------- Marquee ---------- */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Hero headline reveal (the one page-load moment) ---------- */
+
+@keyframes rise {
+  from {
+    transform: translateY(102%);
+  }
+}
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+}
+
+.reveal-line > span {
+  display: block;
+  animation: rise 1.2s var(--ease-out-expo) backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .stack-plane,
+  .reveal-line > span,
+  .marquee-track {
+    animation: none;
+  }
+  .stack-link::after {
+    display: none;
+  }
+  .stack-rig,
+  .stack-plane {
+    transition: none;
+  }
+}
