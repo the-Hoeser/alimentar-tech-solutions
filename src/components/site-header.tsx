@@ -54,7 +54,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto grid h-20 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 lg:px-12">
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex gap-8">
             {left.map((item) => (
               <li key={item.href}>
@@ -65,14 +65,14 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <span className="lg:hidden" />
+        <span className="xl:hidden" />
 
         <Link href="/" aria-label="Alimentar Tech Solutions, home" onClick={() => setOpen(false)}>
           <Wordmark />
         </Link>
 
         <div className="flex items-center justify-end gap-8">
-          <ul className="hidden gap-8 lg:flex">
+          <ul className="hidden gap-8 xl:flex">
             {right.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className={link}>
@@ -83,13 +83,13 @@ export function SiteHeader() {
           </ul>
           <a
             href="#contact"
-            className="hidden min-h-11 items-center rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-bronze lg:inline-flex"
+            className="hidden min-h-11 items-center rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-bronze xl:inline-flex"
           >
             Book a consultation
           </a>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-ink/20 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-ink/20 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -102,7 +102,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="h-[calc(100svh-5rem)] overflow-y-auto bg-paper lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="h-[calc(100svh-5rem)] overflow-y-auto bg-paper xl:hidden">
         <nav aria-label="Mobile" className="flex min-h-full flex-col px-5 pt-6 pb-10 sm:px-8">
           <ul className="border-t border-ink/15">
             {nav.map((item) => (
