@@ -227,10 +227,6 @@ export function Contact() {
         <p className="mx-auto mt-9 max-w-xl font-serif text-xl leading-snug text-ash italic sm:text-2xl">
           {contact.body}
         </p>
-        <div className="mt-10">
-          <Button href="#contact">{contact.cta.label}</Button>
-        </div>
-
         <p className="mt-12 border-t border-ink/20 pt-6 text-sm text-ash">
           Contact details and enquiry handling will be confirmed before launch.
         </p>
