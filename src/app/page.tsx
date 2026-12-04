@@ -27,9 +27,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <TechStrip />
-        <Approach />
         <Solutions />
         <Services />
+        <Approach />
         <Proof />
         <Training />
         <Insights />
