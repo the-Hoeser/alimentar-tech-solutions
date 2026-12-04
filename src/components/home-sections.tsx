@@ -1,94 +1,69 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
 import {
   approach,
-  caseStudyTemplate,
   contact,
   hero,
   insights,
   services,
-  technologies,
   training,
 } from "@/content/home";
-import { HeroFigure } from "./hero-figure";
 import { Button, Container, Pending, SectionLabel } from "./ui";
 
 /* ------------------------------------------------------------------ Hero */
 
 export function Hero() {
-  const [first, ...rest] = hero.lines;
   return (
-    <section className="pt-36 sm:pt-44">
-      <Container className="text-center">
-        <h1 className="display mx-auto text-[clamp(3.1rem,8.3vw,9.5rem)]">
-          <span className="reveal-line">
-            <span style={{ "--delay": "0.1s" } as CSSProperties}>
-              <em>{first}</em>
-            </span>
-          </span>
-          {rest.map((line, i) => (
-            <span key={line} className="reveal-line">
-              <span style={{ "--delay": `${0.22 + i * 0.12}s` } as CSSProperties}>{line}</span>
-            </span>
+    <section className="pt-32 pb-16 sm:pt-40 sm:pb-24">
+      <Container>
+        <div className="grid items-end gap-10 lg:grid-cols-[1.45fr_0.75fr] lg:gap-16">
+          <div>
+            <p className="mb-7 text-xs font-semibold tracking-[0.2em] text-bronze uppercase">
+              Oracle ERP & enterprise technology
+            </p>
+            <h1 className="display max-w-[12ch] text-[clamp(3.5rem,7.2vw,7.8rem)]">
+              Oracle expertise. <em>People who stay close.</em>
+            </h1>
+          </div>
+          <div className="max-w-xl pb-2 lg:pb-4">
+            <p className="font-serif text-xl leading-snug text-ash sm:text-2xl">{hero.body}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
+              <Button href={hero.secondaryCta.href} variant="outline">Explore capabilities</Button>
+            </div>
+          </div>
+        </div>
+        <div className="mt-16 grid gap-px overflow-hidden border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          {["Oracle ERP", "EPM & Analytics", "Integration", "Cloud & Development"].map((item) => (
+            <a key={item} href="#solutions" className="group flex min-h-24 items-center justify-between bg-paper px-5 py-6 transition-colors hover:bg-linen sm:px-7">
+              <span className="font-medium">{item}</span>
+              <span aria-hidden className="text-xl text-bronze transition-transform group-hover:translate-x-1">↗</span>
+            </a>
           ))}
-        </h1>
-        <p className="mx-auto mt-9 max-w-2xl font-serif text-xl leading-snug text-ash italic sm:text-2xl">
-          {hero.body}
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
-          <Button href={hero.secondaryCta.href} variant="outline">
-            {hero.secondaryCta.label}
-          </Button>
         </div>
       </Container>
-      <div className="mt-20 sm:mt-24">
-        <HeroFigure />
-      </div>
     </section>
   );
 }
 
 /* ----------------------------------------------------- Technology strip */
 
+/* ----------------------------------------------------- Technology strip */
+
 export function TechStrip() {
-  const row = [...technologies, ...technologies];
   return (
-    <section aria-labelledby="tech-heading" className="pt-24 pb-6">
-      <Container className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="tech-heading" className="text-sm font-medium">
-          Platforms we work with
-        </h2>
-        <Pending>list awaiting confirmation</Pending>
-      </Container>
-      <div className="marquee relative mt-8 overflow-hidden border-y border-ink/15 py-7 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <ul className="marquee-track flex w-max items-center">
-          {row.map((tech, idx) => (
-            <li
-              key={`${tech.name}-${idx}`}
-              aria-hidden={idx >= technologies.length}
-              className="flex items-center gap-12 pr-12"
-            >
-              {tech.logo ? (
-                <Image
-                  src={tech.logo}
-                  alt={tech.name}
-                  width={160}
-                  height={40}
-                  unoptimized
-                  className="h-9 w-auto opacity-80 grayscale"
-                />
-              ) : (
-                <span className="display text-4xl whitespace-nowrap sm:text-5xl">{tech.name}</span>
-              )}
-              <span aria-hidden className="size-2.5 bg-gold" />
-            </li>
+    <section aria-labelledby="tech-heading" className="border-y border-ink/15 py-8">
+      <Container className="grid gap-5 lg:grid-cols-[1fr_3fr] lg:items-center lg:gap-16">
+        <h2 id="tech-heading" className="text-xs font-semibold tracking-[0.16em] text-ash uppercase">Technology focus</h2>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          {["Oracle Fusion Cloud", "Oracle E-Business Suite", "Oracle EPM", "Oracle Integration Cloud", "OCI", "Oracle APEX"].map((name) => (
+            <span key={name} className="font-serif text-lg text-ink/75">{name}</span>
           ))}
-        </ul>
-      </div>
+        </div>
+      </Container>
     </section>
   );
 }
+
+/* --------------------------------------------------------------- Approach */
 
 /* --------------------------------------------------------------- Approach */
 
@@ -155,41 +130,26 @@ export function Services() {
 
 export function Proof() {
   return (
-    <section id="clients" className="py-28 sm:py-40">
-      <Container className="grid gap-16 lg:grid-cols-2 lg:items-center lg:gap-24">
+    <section id="clients" className="py-24 sm:py-32">
+      <Container className="grid gap-10 border-y border-ink/20 py-12 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20 lg:py-16">
         <div>
           <SectionLabel>Client experience</SectionLabel>
-          <h2 className="display mt-8 text-[clamp(2.8rem,6vw,6rem)]">Work we can show you</h2>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-ash">
-            Case studies will appear here once clients have approved what we can share. We only name
-            organisations, and publish results, with their permission.
-          </p>
-          <Pending className="mt-6">awaiting client relationship details and permissions</Pending>
+          <h2 className="display mt-6 text-[clamp(2.7rem,5.5vw,5.5rem)]">Experience that respects the work.</h2>
         </div>
-
-        {/* Sheets offset in depth: the published case study sits on top. */}
-        <div className="relative pt-8 pr-8">
-          <div aria-hidden className="absolute top-0 right-0 bottom-8 left-8 bg-linen" />
-          <div aria-hidden className="absolute top-4 right-4 bottom-4 left-4 bg-sand/50" />
-          <article
-            aria-label="Case study template"
-            className="relative bg-paper p-8 shadow-[0_40px_60px_-35px_rgb(26_20_26/0.5)] ring-1 ring-ink/10 sm:p-12"
-          >
-            <p className="font-serif text-xl text-bronze italic">Case study template</p>
-            <dl className="mt-6 divide-y divide-ink/15">
-              {caseStudyTemplate.map((row) => (
-                <div key={row.label} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr]">
-                  <dt className="font-medium">{row.label}</dt>
-                  <dd className="text-ash/75">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
+        <div>
+          <p className="max-w-2xl text-lg leading-relaxed text-ash">
+            We take care with the organisations and projects we discuss publicly. Client names, logos and project outcomes belong here only when the relationship and permission to share have been confirmed.
+          </p>
+          <a href="#contact" className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ink pb-1 text-sm font-semibold hover:text-bronze">
+            Discuss your requirements <span aria-hidden>↗</span>
+          </a>
         </div>
       </Container>
     </section>
   );
 }
+
+/* --------------------------------------------------------------- Training */
 
 /* --------------------------------------------------------------- Training */
 
@@ -228,30 +188,15 @@ export function Training() {
 
 export function Insights() {
   return (
-    <section id="insights" className="py-28 sm:py-40">
-      <Container>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <SectionLabel>Insights</SectionLabel>
-            <h2 className="display mt-8 text-[clamp(2.8rem,6vw,6rem)]">Articles and white papers</h2>
-          </div>
-          <Pending>sample titles, not published content</Pending>
+    <section id="insights" className="py-24 sm:py-32">
+      <Container className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
+        <div>
+          <SectionLabel>Insights</SectionLabel>
+          <h2 className="display mt-6 text-[clamp(2.7rem,5.5vw,5.5rem)]">Ideas for better-run systems.</h2>
         </div>
-        <ul className="mt-16 border-t border-ink/20">
-          {insights.map((item) => (
-            <li key={item.title} className="border-b border-ink/20">
-              <a
-                href={item.href}
-                className="group grid gap-2 py-8 sm:grid-cols-[12rem_1fr] sm:items-baseline sm:gap-8"
-              >
-                <span className="font-serif text-lg text-bronze italic">{item.type}</span>
-                <span className="font-serif text-[clamp(1.6rem,2.8vw,2.5rem)] leading-tight font-medium text-balance decoration-1 underline-offset-[6px] group-hover:underline">
-                  {item.title}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="max-w-2xl text-lg leading-relaxed text-ash">
+          Practical perspectives on Oracle applications, integration and enterprise technology will appear here as articles are ready to publish.
+        </p>
       </Container>
     </section>
   );
@@ -259,28 +204,22 @@ export function Insights() {
 
 /* ----------------------------------------------------- Careers + contact */
 
+/* ----------------------------------------------------- Careers + contact */
+
 export function Careers() {
   return (
-    <section id="careers" className="pb-28 sm:pb-40">
+    <section id="careers" className="pb-24 sm:pb-32">
       <Container>
-        <div className="grid gap-10 bg-ink p-8 text-paper sm:p-14 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:p-20">
+        <div className="grid gap-8 bg-ink p-8 text-paper sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:p-16">
           <div>
             <SectionLabel className="text-sand">Careers</SectionLabel>
-            <h2 className="display mt-8 text-[clamp(2.6rem,5vw,5rem)]">
-              Join a small team doing serious Oracle work
-            </h2>
+            <h2 className="display mt-6 text-[clamp(2.6rem,5vw,5rem)]">Good work starts with good people.</h2>
           </div>
           <div>
-            <p className="text-lg leading-relaxed text-paper/70">
-              Open roles will be listed here. We’re interested in Oracle functional and technical specialists
-              who care about doing the work well.
+            <p className="text-lg leading-relaxed text-paper/75">
+              Interested in Oracle functional or technical work with Alimentar? Get in touch to introduce yourself.
             </p>
-            <div className="mt-8 flex flex-col items-start gap-6">
-              <Button href="#contact" variant="outline-light">
-                Get in touch
-              </Button>
-              <Pending>hiring status and openings awaiting confirmation</Pending>
-            </div>
+            <div className="mt-7"><Button href="#contact" variant="outline-light">Make an introduction</Button></div>
           </div>
         </div>
       </Container>
@@ -298,18 +237,12 @@ export function Contact() {
           {contact.body}
         </p>
         <div className="mt-10">
-          <Button href={contact.cta.href}>{contact.cta.label}</Button>
+          <Button href="#contact">{contact.cta.label}</Button>
         </div>
 
-        <dl className="mt-24 grid border-t border-ink/20 text-left sm:grid-cols-3">
-          {contact.details.map((d) => (
-            <div key={d.label} className="border-b border-ink/20 py-6 sm:border-b-0 sm:px-6 sm:first:pl-0">
-              <dt className="text-sm text-ash">{d.label}</dt>
-              <dd className="mt-2 font-serif text-2xl font-medium">{d.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <Pending className="mt-6">official email and phone awaiting confirmation</Pending>
+        <p className="mt-12 border-t border-ink/20 pt-6 text-sm text-ash">
+          Contact details and enquiry handling will be confirmed before launch.
+        </p>
       </Container>
     </section>
   );
