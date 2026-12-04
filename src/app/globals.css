@@ -12,13 +12,13 @@
  * Pending client sign-off.
  */
 @theme {
-  --color-paper: #f4f0e8;
-  --color-linen: #e9e2d4;
-  --color-ink: #1a141a;
-  --color-ash: #423738;
-  --color-bronze: #8e5915;
-  --color-sand: #d3af85;
-  --color-gold: #f4b315;
+  --color-paper: #f6f3ec;
+  --color-linen: #eae4d9;
+  --color-ink: #111c2d;
+  --color-ash: #4b5868;
+  --color-bronze: #76512d;
+  --color-sand: #d5c09b;
+  --color-gold: #c6a05f;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-caslon), "Times New Roman", serif;
@@ -91,11 +91,11 @@ body::after {
   position: absolute;
   inset: 0;
   transform: translateZ(var(--z));
-  border: 1px solid rgb(211 175 133 / 0.45);
+  border: 1px solid rgb(213 192 155 / 0.42);
   background:
-    linear-gradient(rgb(211 175 133 / 0.09) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(90deg, rgb(211 175 133 / 0.09) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(135deg, rgb(66 55 56 / 0.92), rgb(26 20 26 / 0.94));
+    linear-gradient(rgb(213 192 155 / 0.08) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgb(213 192 155 / 0.08) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(135deg, rgb(75 88 104 / 0.52), rgb(17 28 45 / 0.98));
   box-shadow: 0 50px 70px -30px rgb(0 0 0 / 0.7);
   transition:
     transform 0.9s var(--ease-out-expo),
@@ -116,7 +116,7 @@ body::after {
 
 .stack-module {
   position: absolute;
-  border: 1px solid rgb(211 175 133 / 0.4);
+  border: 1px solid rgb(213 192 155 / 0.4);
 }
 
 .stack-module[data-key="true"] {
@@ -131,7 +131,7 @@ body::after {
   height: var(--gap);
   transform-origin: top center;
   transform: translateZ(var(--z)) rotateX(90deg);
-  background: rgb(211 175 133 / 0.4);
+  background: rgb(213 192 155 / 0.4);
   overflow: hidden;
 }
 
