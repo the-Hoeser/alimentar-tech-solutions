@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 /** Set NEXT_PUBLIC_SHOW_DRAFT_MARKERS=false to hide pending-content markers. */
-const SHOW_DRAFT_MARKERS = process.env.NEXT_PUBLIC_SHOW_DRAFT_MARKERS !== "false";
+const SHOW_DRAFT_MARKERS = process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_SHOW_DRAFT_MARKERS !== "false";
 
 export function Container({ className = "", ...props }: ComponentProps<"div">) {
   return <div className={`mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12 ${className}`} {...props} />;
