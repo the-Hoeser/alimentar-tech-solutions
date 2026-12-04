@@ -20,8 +20,8 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  lines: ["Oracle ERP,", "built by the people", "you actually talk to."],
-  body: "Implementation, integration and support across Oracle Fusion, EPM and Oracle Cloud, for enterprises in the USA and Southeast Asia.",
+  lines: ["Oracle expertise.", "People who stay close."],
+  body: "Implementation, integration and support across Oracle Fusion, EPM and Oracle Cloud, delivered through a direct working relationship with your team.",
   primaryCta: { label: "Book a consultation", href: "#contact" },
   secondaryCta: { label: "See what we do", href: "#solutions" },
 };
@@ -173,5 +173,5 @@ export const contact = {
     { label: "Phone", value: "To be confirmed" },
     { label: "Where we work", value: "USA and Southeast Asia" },
   ],
-  cta: { label: "Book a consultation", href: "/contact" },
+  cta: { label: "Book a consultation", href: "#contact" },
 };
