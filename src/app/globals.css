@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Palette: the client's supplied palette, used editorially.
- *   paper   warm page base (derived light neutral)
- *   linen   slightly deeper paper for panels (derived)
- *   ink     #1A141A  text and dark sections
- *   ash     #423738  secondary text
- *   bronze  #8E5915  accent text on paper (AA on paper)
- *   sand    #D3AF85  lines and text on ink
- *   gold    #F4B315  fills and highlights only (never body text on paper)
- * Pending client sign-off.
+ * Palette: premium enterprise contrast.
+ *   paper   warm porcelain page base
+ *   linen   soft stone panels
+ *   ink     #111C2D  midnight navy for type and dark sections
+ *   ash     #4B5868  accessible slate secondary text
+ *   bronze  #76512D  muted brass for accents on light surfaces
+ *   sand    #D5C09B  champagne lines and text on dark surfaces
+ *   gold    #C6A05F  restrained brass fills and highlights
  */
 @theme {
   --color-paper: #f6f3ec;
@@ -43,7 +42,7 @@ body::after {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.11;
+  opacity: 0.07;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
