@@ -47,12 +47,12 @@ export function Hero() {
 
 export function TechStrip() {
   return (
-    <section aria-labelledby="tech-heading" className="border-y border-ink/15 py-8">
+    <section aria-labelledby="tech-heading" className="border-y border-sand/15 bg-ink py-8 text-paper">
       <Container className="grid gap-5 lg:grid-cols-[1fr_3fr] lg:items-center lg:gap-16">
-        <h2 id="tech-heading" className="text-xs font-semibold tracking-[0.16em] text-ash uppercase">Technology focus</h2>
+        <h2 id="tech-heading" className="text-xs font-semibold tracking-[0.16em] text-sand uppercase">Technology focus</h2>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           {["Oracle Fusion Cloud", "Oracle E-Business Suite", "Oracle EPM", "Oracle Integration Cloud", "OCI", "Oracle APEX"].map((name) => (
-            <span key={name} className="font-serif text-lg text-ink/75">{name}</span>
+            <span key={name} className="font-serif text-lg text-paper/90">{name}</span>
           ))}
         </div>
       </Container>
@@ -92,7 +92,7 @@ export function Services() {
     <section id="services" className="relative overflow-hidden bg-ink py-28 text-paper sm:py-40">
       <div
         aria-hidden
-        className="absolute top-0 left-1/2 h-[70%] w-[90%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(142_89_21/0.35),transparent)]"
+        className="absolute top-0 left-1/2 h-[70%] w-[90%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(198_160_95/0.22),transparent)]"
       />
       <Container className="relative">
         <div className="grid gap-10 lg:grid-cols-[1fr_3fr] lg:gap-16">
@@ -201,7 +201,7 @@ export function Careers() {
   return (
     <section id="careers" className="pb-24 sm:pb-32">
       <Container>
-        <div className="grid gap-8 bg-ink p-8 text-paper sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:p-16">
+        <div className="grid gap-8 rounded-sm border border-sand/15 bg-ink p-8 text-paper sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:p-16">
           <div>
             <SectionLabel className="text-sand">Careers</SectionLabel>
             <h2 className="display mt-6 text-[clamp(2.6rem,5vw,5rem)]">Good work starts with good people.</h2>
@@ -220,7 +220,7 @@ export function Careers() {
 
 export function Contact() {
   return (
-    <section id="contact" className="border-t border-ink/15 pt-28 pb-24 text-center sm:pt-40">
+    <section id="contact" className="border-y border-ink/10 bg-linen pt-28 pb-24 text-center sm:pt-40">
       <Container>
         <SectionLabel>Contact</SectionLabel>
         <h2 className="display mx-auto mt-8 max-w-[16ch] text-[clamp(3rem,8vw,8.5rem)]">{contact.heading}</h2>
