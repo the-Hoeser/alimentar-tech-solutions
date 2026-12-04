@@ -2,7 +2,6 @@ import {
   approach,
   contact,
   hero,
-  insights,
   services,
   training,
 } from "@/content/home";
@@ -46,8 +45,6 @@ export function Hero() {
 
 /* ----------------------------------------------------- Technology strip */
 
-/* ----------------------------------------------------- Technology strip */
-
 export function TechStrip() {
   return (
     <section aria-labelledby="tech-heading" className="border-y border-ink/15 py-8">
@@ -62,8 +59,6 @@ export function TechStrip() {
     </section>
   );
 }
-
-/* --------------------------------------------------------------- Approach */
 
 /* --------------------------------------------------------------- Approach */
 
@@ -151,8 +146,6 @@ export function Proof() {
 
 /* --------------------------------------------------------------- Training */
 
-/* --------------------------------------------------------------- Training */
-
 export function Training() {
   return (
     <section id="training" className="bg-linen py-28 sm:py-40">
@@ -201,8 +194,6 @@ export function Insights() {
     </section>
   );
 }
-
-/* ----------------------------------------------------- Careers + contact */
 
 /* ----------------------------------------------------- Careers + contact */
 
